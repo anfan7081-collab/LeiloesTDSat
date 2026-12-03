@@ -1,60 +1,29 @@
-# Sistema de Leilões — LeiloesTDSat
+# Sistema de Leiloes — LeiloesTDSat
 
-## Sobre o projeto
+Projeto Java Swing com persistencia JDBC em MySQL/MariaDB, desenvolvido no Apache NetBeans (projeto Ant).
 
-Projeto acadêmico desenvolvido em Java para representar um sistema simples de leilões. O projeto contém telas gráficas para cadastro e consulta de produtos, classes de transferência de dados e acesso a banco de dados.
+## Funcionalidades
+- Tela inicial de cadastro de produtos.
+- Validacao de nome e valor e gravacao no banco de dados.
+- Listagem de produtos com ID, nome, valor e status.
+- Venda de produto pelo ID, atualizando o status de `A Venda` para `Vendido`.
+- Consulta dos produtos vendidos em uma tela de historico.
 
-## Funcionalidades implementadas — Atividade 2
+## Requisitos
+- JDK 18 ou superior (o projeto esta configurado com source/target 18).
+- Apache NetBeans com suporte a projetos Java/Ant.
+- MySQL ou MariaDB local.
 
-* A tela `cadastroVIEW` e a tela principal de inicializacao do sistema.
-* Cadastro de produtos com nome e valor, definindo automaticamente o status como **A Venda**.
-* Validacao dos campos obrigatorios e do valor inteiro nao negativo.
-* Gravacao dos produtos na tabela `produtos` do banco `uc11` por JDBC e `PreparedStatement`.
-* Mensagem de confirmacao quando o cadastro e realizado ou mensagem de erro quando ocorre falha.
-* Limpeza dos campos apos o cadastro bem-sucedido.
-* Listagem dos produtos cadastrados na tabela da tela `listagemVIEW`, com ID, Nome, Valor e Status.
-* Tratamento e exibicao de erros durante a consulta ao banco.
+## Configuracao do banco
+1. Inicie o servidor MySQL/MariaDB.
+2. Abra `database/uc11.sql` no MySQL Workbench ou phpMyAdmin e execute o script.
+3. A conexao padrao esta em `src/conectaDAO.java`: host `localhost`, porta `3306`, banco `uc11`, usuario `root` e senha vazia. Ajuste esses dados se o seu MySQL usar outra configuracao.
 
-A operacao de venda e a consulta de vendas continuam fora do escopo desta etapa, pois nao foram solicitadas na Atividade 2.
+## Abrir no NetBeans
+1. Extraia o ZIP.
+2. No NetBeans, use **File > Open Project** e selecione a pasta `LeiloesTDSat`.
+3. Confira as bibliotecas em `lib` caso o NetBeans solicite resolver referencias.
+4. Execute o projeto (F6). A classe principal e `cadastroVIEW`.
 
-## Tecnologias e ferramentas
-
-* Java
-* Swing (interface gráfica)
-* JDBC
-* MySQL/MariaDB
-* Apache NetBeans (estrutura de projeto Ant)
-* MySQL Connector/J (bibliotecas incluídas na pasta `lib`)
-
-## Banco de dados
-
-O script `database/uc11.sql` cria a tabela `produtos` no banco `uc11`, com os campos:
-
-* `id`: identificador numérico, chave primária e auto incremento;
-* `nome`: nome do produto;
-* `valor`: valor inteiro;
-* `status`: situação do produto.
-
-O script inclui quatro registros de exemplo. O dump foi gerado em MariaDB 10.4.24.
-
-## Configuração local
-
-1. Instale Java JDK e Apache NetBeans.
-2. Instale MySQL ou MariaDB.
-3. Crie/importe o banco executando `database/uc11.sql` no servidor. O dump define a tabela, mas não contém `CREATE DATABASE`; crie o banco `uc11` antes de importar.
-4. Confira a conexão em `src/conectaDAO.java`. A configuração fornecida usa `jdbc:mysql://localhost/uc11`, usuário `root` e senha vazia. Ajuste conforme o ambiente local.
-5. Abra a pasta do projeto no NetBeans e configure a biblioteca MySQL Connector/J se necessário.
-
-## Estrutura principal
-
-* `src/`: classes Java e telas Swing.
-* `lib/`: bibliotecas JDBC MySQL.
-* `nbproject/`: configurações do projeto NetBeans.
-* `build/`: arquivos compilados presentes no pacote original.
-* `database/uc11.sql`: script de estrutura e dados do banco.
-
-
-## Versionamento
-
-Projeto versionado utilizando Git e GitHub. Na Atividade 2, as implementacoes de cadastro, listagem e definicao da tela inicial foram registradas em commits separados.
-
+## Observacao sobre vendas
+O banco de dados original possui uma tabela `produtos` com os campos `id`, `nome`, `valor` e `status`. Nesta implementacao, a venda e registrada alterando o status do produto para `Vendido`; a tela de historico consulta os registros com esse status. Nao ha tabela separada de transacoes nem data/valor historico de venda no esquema original.

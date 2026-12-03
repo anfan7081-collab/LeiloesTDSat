@@ -137,17 +137,52 @@ public class listagemVIEW extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnVenderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVenderActionPerformed
-        String id = id_produto_venda.getText();
-        
-        ProdutosDAO produtosdao = new ProdutosDAO();
-        
-        //produtosdao.venderProduto(Integer.parseInt(id));
-        listarProdutos();
+        String idTexto = id_produto_venda.getText().trim();
+        if (idTexto.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Informe o ID do produto que deseja vender.",
+                    "ID obrigatorio", javax.swing.JOptionPane.WARNING_MESSAGE);
+            id_produto_venda.requestFocus();
+            return;
+        }
+
+        final int id;
+        try {
+            id = Integer.parseInt(idTexto);
+            if (id <= 0) {
+                throw new NumberFormatException();
+            }
+        } catch (NumberFormatException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Informe um ID numerico valido.",
+                    "ID invalido", javax.swing.JOptionPane.WARNING_MESSAGE);
+            id_produto_venda.requestFocus();
+            return;
+        }
+
+        try {
+            boolean vendido = new ProdutosDAO().venderProduto(id);
+            if (vendido) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                        "Produto vendido com sucesso!",
+                        "Venda realizada", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+                id_produto_venda.setText("");
+                listarProdutos();
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                        "Nenhum produto disponivel foi encontrado com esse ID. Verifique se ele ja foi vendido.",
+                        "Venda nao realizada", javax.swing.JOptionPane.WARNING_MESSAGE);
+            }
+        } catch (java.sql.SQLException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Erro ao registrar a venda: " + ex.getMessage(),
+                    "Erro de banco de dados", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_btnVenderActionPerformed
 
     private void btnVendasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVendasActionPerformed
-        //vendasVIEW vendas = new vendasVIEW(); 
-        //vendas.setVisible(true);
+        vendasVIEW vendas = new vendasVIEW();
+        vendas.setVisible(true);
     }//GEN-LAST:event_btnVendasActionPerformed
 
     private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
@@ -219,7 +254,7 @@ public class listagemVIEW extends javax.swing.JFrame {
         } catch (java.sql.SQLException ex) {
             javax.swing.JOptionPane.showMessageDialog(this,
                     "Nao foi possivel carregar os produtos: " + ex.getMessage()
-                    + "\\nVerifique a conexao com o banco uc11.",
+                    + "\nVerifique a conexao com o banco uc11.",
                     "Erro ao listar produtos", javax.swing.JOptionPane.ERROR_MESSAGE);
         }
     }

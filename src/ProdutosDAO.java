@@ -38,4 +38,33 @@ public class ProdutosDAO {
         }
         return produtos;
     }
+    /** Atualiza o status de um produto disponivel para vendido. */
+    public boolean venderProduto(int id) throws SQLException {
+        String sql = "UPDATE produtos SET status = 'Vendido' WHERE id = ? AND status = 'A Venda'";
+        try (Connection conn = new conectaDAO().connectDB();
+             PreparedStatement prep = conn.prepareStatement(sql)) {
+            prep.setInt(1, id);
+            return prep.executeUpdate() == 1;
+        }
+    }
+
+    /** Retorna somente os produtos que ja foram vendidos. */
+    public ArrayList<ProdutosDTO> listarProdutosVendidos() throws SQLException {
+        String sql = "SELECT id, nome, valor, status FROM produtos WHERE status = 'Vendido' ORDER BY id";
+        ArrayList<ProdutosDTO> produtos = new ArrayList<>();
+        try (Connection conn = new conectaDAO().connectDB();
+             PreparedStatement prep = conn.prepareStatement(sql);
+             ResultSet rs = prep.executeQuery()) {
+            while (rs.next()) {
+                ProdutosDTO produto = new ProdutosDTO();
+                produto.setId(rs.getInt("id"));
+                produto.setNome(rs.getString("nome"));
+                produto.setValor(rs.getInt("valor"));
+                produto.setStatus(rs.getString("status"));
+                produtos.add(produto);
+            }
+        }
+        return produtos;
+    }
+
 }
