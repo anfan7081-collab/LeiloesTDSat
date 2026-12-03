@@ -14,6 +14,7 @@ public class cadastroVIEW extends javax.swing.JFrame {
      */
     public cadastroVIEW() {
         initComponents();
+        setLocationRelativeTo(null);
     }
 
     /**
@@ -135,22 +136,59 @@ public class cadastroVIEW extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void cadastroNomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cadastroNomeActionPerformed
-        
-        
+        // Acao de teclado: o cadastro e realizado pelo botao Cadastrar.
     }//GEN-LAST:event_cadastroNomeActionPerformed
 
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
+        String nome = cadastroNome.getText().trim();
+        String valorTexto = cadastroValor.getText().trim();
+
+        if (nome.isEmpty() || valorTexto.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Preencha o nome e o valor do produto.",
+                    "Campos obrigatorios", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        final int valor;
+        try {
+            valor = Integer.parseInt(valorTexto);
+            if (valor < 0) {
+                throw new NumberFormatException();
+            }
+        } catch (NumberFormatException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Informe um valor inteiro igual ou maior que zero.",
+                    "Valor invalido", javax.swing.JOptionPane.WARNING_MESSAGE);
+            cadastroValor.requestFocus();
+            return;
+        }
+
         ProdutosDTO produto = new ProdutosDTO();
-        String nome = cadastroNome.getText();
-        String valor = cadastroValor.getText();
-        String status = "A Venda";
         produto.setNome(nome);
-        produto.setValor(Integer.parseInt(valor));
-        produto.setStatus(status);
-        
-        ProdutosDAO produtodao = new ProdutosDAO();
-        produtodao.cadastrarProduto(produto);
-        
+        produto.setValor(valor);
+        produto.setStatus("A Venda");
+
+        try {
+            boolean salvo = new ProdutosDAO().cadastrarProduto(produto);
+            if (salvo) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                        "Produto cadastrado com sucesso!",
+                        "Cadastro realizado", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+                cadastroNome.setText("");
+                cadastroValor.setText("");
+                cadastroNome.requestFocus();
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                        "Nao foi possivel cadastrar o produto.",
+                        "Falha no cadastro", javax.swing.JOptionPane.ERROR_MESSAGE);
+            }
+        } catch (java.sql.SQLException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Erro ao salvar o produto no banco de dados: " + ex.getMessage()
+                    + "\\nVerifique se o MySQL esta iniciado e se o banco uc11 existe.",
+                    "Erro de banco de dados", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_btnCadastrarActionPerformed
 
     private void btnProdutosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProdutosActionPerformed
