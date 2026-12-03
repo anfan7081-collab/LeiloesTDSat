@@ -4,14 +4,18 @@
 
 Projeto acadêmico desenvolvido em Java para representar um sistema simples de leilões. O projeto contém telas gráficas para cadastro e consulta de produtos, classes de transferência de dados e acesso a banco de dados.
 
-## Funcionalidades presentes no código
+## Funcionalidades implementadas — Atividade 2
 
-* Tela de cadastro de produtos com campos de nome e valor.
-* Definição inicial do status do produto como **A Venda**.
-* Tela de listagem de produtos com colunas ID, Nome, Valor e Status.
-* Campo para informar o ID de um produto para a operação de venda (a operação está comentada/não implementada no código entregue).
+* A tela `cadastroVIEW` e a tela principal de inicializacao do sistema.
+* Cadastro de produtos com nome e valor, definindo automaticamente o status como **A Venda**.
+* Validacao dos campos obrigatorios e do valor inteiro nao negativo.
+* Gravacao dos produtos na tabela `produtos` do banco `uc11` por JDBC e `PreparedStatement`.
+* Mensagem de confirmacao quando o cadastro e realizado ou mensagem de erro quando ocorre falha.
+* Limpeza dos campos apos o cadastro bem-sucedido.
+* Listagem dos produtos cadastrados na tabela da tela `listagemVIEW`, com ID, Nome, Valor e Status.
+* Tratamento e exibicao de erros durante a consulta ao banco.
 
-**Observação:** no código-fonte recebido, os métodos de persistência `cadastrarProduto()` e `listarProdutos()` ainda não realizam operações no banco de dados. A operação de venda e a consulta de vendas também estão incompletas/comentadas. O README descreve o conteúdo existente, sem afirmar que essas funções estão concluídas.
+A operacao de venda e a consulta de vendas continuam fora do escopo desta etapa, pois nao foram solicitadas na Atividade 2.
 
 ## Tecnologias e ferramentas
 
@@ -52,5 +56,5 @@ O script inclui quatro registros de exemplo. O dump foi gerado em MariaDB 10.4.2
 
 ## Versionamento
 
-Projeto inicial versionado utilizando Git e GitHub.
+Projeto versionado utilizando Git e GitHub. Na Atividade 2, as implementacoes de cadastro, listagem e definicao da tela inicial foram registradas em commits separados.
 
