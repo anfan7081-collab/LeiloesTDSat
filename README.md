@@ -27,3 +27,7 @@ Projeto Java Swing com persistencia JDBC em MySQL/MariaDB, desenvolvido no Apach
 
 ## Observacao sobre vendas
 O banco de dados original possui uma tabela `produtos` com os campos `id`, `nome`, `valor` e `status`. Nesta implementacao, a venda e registrada alterando o status do produto para `Vendido`; a tela de historico consulta os registros com esse status. Nao ha tabela separada de transacoes nem data/valor historico de venda no esquema original.
+
+## Atividade 3 — Vendas e versionamento
+
+As operações de venda por ID e consulta de produtos vendidos estão implementadas em `ProdutosDAO`. A tela de listagem permite realizar a venda e a tela `vendasVIEW` apresenta o histórico dos produtos com status `Vendido`. O roteiro de validação e os detalhes desta etapa estão em [`docs/ATIVIDADE3.md`](docs/ATIVIDADE3.md).
